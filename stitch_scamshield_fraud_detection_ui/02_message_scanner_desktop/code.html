@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Message Scanner — ScamShield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-primary-navy dark:fill-dark-surface-subtle stroke-primary-teal" stroke-width="2"></path>
+            <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">ScamShield</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">Home</a>
+          <a href="/scan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Scan Message</a>
+          <a href="/awareness" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">Scam Awareness</a>
+          <a href="/#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">How It Works</a>
+          <a href="/about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center rounded border border-light-border bg-light-surface-subtle p-0.5" role="group" aria-label="Language selector">
+            <button type="button" class="px-gutter-sm py-1 rounded-sm bg-light-surface text-light-on-surface shadow-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">EN</span>
+            </button>
+            <button type="button" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-subtle">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">हिं</span>
+            </button>
+          </div>
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+          <a href="/scan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Scan Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-sm">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+        <!-- Page Header -->
+        <div class="flex flex-col gap-gutter-xs max-w-2xl">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+            Is This Message a Scam?
+          </h1>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-muted dark:text-dark-muted">
+            Paste a suspicious SMS, WhatsApp message, email or job offer to identify potential warning signs.
+          </p>
+        </div>
+
+        <!-- Scanner Tabs -->
+        <!-- COMPONENT: tabs-with-icon -->
+        <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+          <div role="tablist" aria-label="Scanner modes" class="inline-flex flex-wrap gap-gutter-xs p-gutter-xs rounded-md bg-light-surface-subtle border border-light-border">
+            <button role="tab" id="tab-message" aria-selected="true" aria-controls="panel-message" tabindex="0" class="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded bg-light-surface text-light-on-surface shadow-sm">
+              <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">chat</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Message Scanner</span>
+            </button>
+            <a href="/scan/url" role="tab" id="tab-url" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded text-light-on-surface-subtle hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">link</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">URL Scanner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-info-bg text-on-info-bg">Coming Soon</span>
+            </a>
+            <a href="/scan/image" role="tab" id="tab-screenshot" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-sm min-h-[40px] px-gutter-md py-gutter-xs rounded text-light-on-surface-subtle hover:text-light-on-surface">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">image</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Screenshot Scanner</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-gutter-sm py-0.5 rounded-full bg-info-bg text-on-info-bg">Coming Soon</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- 2-Column Scanner + Sidebar -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <!-- Main Scanner Card -->
+          <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <label for="scanner-textarea" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                  Message Content
+                </label>
+                <div class="flex items-center gap-gutter-md">
+                  <label for="msg-lang" class="sr-only">Message language</label>
+                  <select id="msg-lang" class="min-h-[40px] rounded border border-light-border bg-light-surface-subtle px-gutter-md py-1 text-label-md text-light-on-surface focus:border-primary-teal focus-visible:ring-2 focus-visible:ring-primary-teal focus:outline-none">
+                    <option value="auto">Auto-detect (EN / HI / Hinglish)</option>
+                    <option value="en">English</option>
+                    <option value="hi">Hindi (हिन्दी)</option>
+                  </select>
+                  <span id="scanner-char-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-nums">0 / 2,500</span>
+                </div>
+              </div>
+
+              <textarea id="scanner-textarea" rows="8" maxlength="2500" placeholder="Paste your suspicious message here..." class="w-full rounded-md border border-light-border bg-light-background p-gutter-md text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary-teal focus:ring-2 focus:ring-primary-teal/20 focus:outline-none"></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button id="paste-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface hover:bg-light-border transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_paste</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Paste from Clipboard</span>
+                  </button>
+                  <button id="clear-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-border bg-light-surface text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete_outline</span>
+                    <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear Message</span>
+                  </button>
+                </div>
+
+                <a href="/scan/result" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-xl py-gutter-sm rounded bg-light-primary text-light-on-primary hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze Message</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Example Messages -->
+            <section class="flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">
+                Try an Example Message
+              </h2>
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-gutter-sm">
+                <button type="button" data-example="job" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">work_alert</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fake Job Offer</span>
+                </button>
+                <button type="button" data-example="kyc" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">account_balance</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fake KYC Alert</span>
+                </button>
+                <button type="button" data-example="upi" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">qr_code_scanner</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">UPI Fraud</span>
+                </button>
+                <button type="button" data-example="lottery" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">redeem</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Fake Lottery</span>
+                </button>
+                <button type="button" data-example="courier" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">local_shipping</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Courier Scam</span>
+                </button>
+                <button type="button" data-example="normal" class="example-chip text-left p-gutter-md rounded-md border border-light-border bg-light-surface hover:border-primary-teal hover:bg-teal-tint transition-colors duration-state-change flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-low-risk text-[18px]" aria-hidden="true">mark_chat_read</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface">Normal Message</span>
+                </button>
+              </div>
+            </section>
+
+            <!-- Privacy Information Panel -->
+            <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex flex-col gap-gutter-sm p-gutter-lg rounded bg-info-bg border border-info-border text-on-info-bg">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-information text-[20px]" aria-hidden="true">privacy_tip</span>
+                <h2 data-design-text-token="title-md" class="font-title text-title-md">Privacy &amp; Safety Guidelines</h2>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-xs pl-gutter-lg list-disc">
+                <li data-design-text-token="body-sm" class="font-body text-body-sm">Never submit passwords or login credentials.</li>
+                <li data-design-text-token="body-sm" class="font-body text-body-sm">Never submit OTPs or verification codes.</li>
+                <li data-design-text-token="body-sm" class="font-body text-body-sm">Never submit UPI PINs or card CVVs.</li>
+                <li data-design-text-token="body-sm" class="font-body text-body-sm">Remove banking or personal ID numbers first.</li>
+              </ul>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm">
+                Note: Submitted message text may be processed by an AI service solely to evaluate fraud signals.
+              </p>
+            </div>
+          </div>
+
+          <!-- Sidebar -->
+          <aside class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">What ScamShield Checks</h2>
+              <ul class="flex flex-col gap-gutter-sm">
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">Upfront registration, customs, or KYC fee demands</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">Artificial urgency (&#34;within 30 mins&#34;, &#34;account blocked&#34;)</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">Lookalike or shortened links impersonating official brands</span>
+                </li>
+                <li class="flex items-start gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">Unrealistic salary or guaranteed investment returns</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">How Analysis Works</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">
+                ScamShield combines pattern rules with AI contextual analysis to highlight suspicious phrases and recommend safe next steps.
+              </p>
+            </div>
+
+            <div class="bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Important Safety Tips</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">
+                Never enter your UPI PIN to receive money. Always call official bank numbers from the back of your card, not from an SMS.
+              </p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-primary-navy text-dark-on-surface py-section-sm border-t border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">
+          Disclaimer: ScamShield provides AI-assisted risk guidance, not guaranteed fraud verification.
+        </p>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted shrink-0">© 2026 ScamShield</span>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var textarea = document.getElementById('scanner-textarea');
+      var counter = document.getElementById('scanner-char-count');
+      var clearBtn = document.getElementById('clear-btn');
+      var examples = {
+        job: "Congratulations! Your resume was shortlisted for Amazon Remote Data Entry. Earn Rs. 4,500 daily. Pay Rs. 999 refundable security deposit via UPI within 1 hour to receive your laptop and offer letter.",
+        kyc: "URGENT: Your SBI Bank account KYC has expired today. Update PAN immediately at sbi-kyc-update-online.in or your account will be permanently blocked within 2 hours.",
+        upi: "Hi, I accidentally sent Rs. 5,000 to your Google Pay. Please approve the collect request and enter your UPI PIN to return the extra Rs. 2,500.",
+        lottery: "KBC Official Winner! Your mobile number won Rs. 25,00,000 in the Lucky Draw. Contact Manager Rana Pratap on WhatsApp and pay Rs. 4,500 processing tax to claim.",
+        courier: "India Post: Your parcel could not be delivered due to incomplete address. Update address and pay Rs. 25 redelivery fee at indiapost-track-pkg.co within 24 hours.",
+        normal: "Hi Priya, our team standup is moved to 11:30 AM tomorrow in Conference Room B. Let me know if you need the slides beforehand."
+      };
+      function updateCount() {
+        if (textarea && counter) counter.textContent = textarea.value.length.toLocaleString() + " / 2,500";
+      }
+      if (textarea) textarea.addEventListener('input', updateCount);
+      if (clearBtn && textarea) {
+        clearBtn.addEventListener('click', function () { textarea.value = ''; updateCount(); });
+      }
+      document.querySelectorAll('.example-chip').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-example');
+          if (textarea && examples[key]) { textarea.value = examples[key]; updateCount(); }
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
