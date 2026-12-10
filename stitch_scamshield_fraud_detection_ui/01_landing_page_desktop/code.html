@@ -1,0 +1,732 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ScamShield — Think Before You Click</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal rounded">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true" class="shrink-0">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-primary-navy dark:fill-dark-surface-subtle stroke-primary-teal" stroke-width="2"></path>
+            <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">ScamShield</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary dark:text-dark-primary">Home</a>
+          <a href="/scan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Scan Message</a>
+          <a href="/awareness" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">Scam Awareness</a>
+          <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">How It Works</a>
+          <a href="/about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center rounded border border-light-border dark:border-dark-border bg-light-surface-subtle dark:bg-dark-surface-subtle p-0.5" role="group" aria-label="Language selector">
+            <button type="button" data-lang-btn="en" class="px-gutter-sm py-1 rounded-sm bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">EN</span>
+            </button>
+            <button type="button" data-lang-btn="hi" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle hover:text-light-on-surface">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">हिं</span>
+            </button>
+          </div>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle color theme" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-subtle dark:hover:bg-dark-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change ease-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">dark_mode</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="/scan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Scan Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border py-section-lg">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-xs self-start px-gutter-md py-1 rounded-full bg-teal-tint dark:bg-dark-surface-subtle border border-teal-border dark:border-dark-border-strong">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[16px]" aria-hidden="true">shield_lock</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary dark:text-dark-primary">AI-Powered Digital Safety Assistant</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm">
+              <h1 data-design-text-token="display-lg" class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance">
+                Think Before You Click.
+              </h1>
+              <p data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary dark:text-dark-primary">
+                Detect Scams Before They Detect You.
+              </p>
+            </div>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-muted dark:text-dark-muted max-w-prose text-pretty">
+              Protect yourself from suspicious messages, phishing links, fake job offers and online fraud with AI-powered scam analysis and easy-to-understand safety recommendations.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <!-- COMPONENT: button-with-icon -->
+              <a href="#quick-scanner" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Scan a Message — Free</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#how-it-works" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface hover:bg-light-border dark:hover:bg-dark-border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">How It Works</span>
+              </a>
+            </div>
+
+            <!-- Trust Labels -->
+            <div class="grid grid-cols-2 gap-gutter-md pt-gutter-sm border-t border-light-border dark:border-dark-border">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[18px]" aria-hidden="true">lock</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Privacy-first analysis</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[18px]" aria-hidden="true">person_off</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">No account required</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[18px]" aria-hidden="true">checklist</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Simple safety recommendations</span>
+              </div>
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[18px]" aria-hidden="true">translate</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle dark:text-dark-on-surface-subtle">Multilingual support (EN / HI)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Product Preview -->
+          <div class="lg:col-span-6">
+            <div class="bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-xl p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between pb-gutter-sm border-b border-light-border dark:border-dark-border">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[20px]" aria-hidden="true">shield</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface">Live Risk Preview</span>
+                </div>
+                <!-- COMPONENT: badge-error -->
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-1 rounded-full bg-high-risk-bg border border-high-risk-border text-on-high-risk-bg">
+                  <span class="material-symbols-outlined text-high-risk text-[16px]" aria-hidden="true">error</span>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">HIGH RISK</span>
+                </span>
+              </div>
+
+              <!-- Simulated Suspicious WhatsApp Message -->
+              <div class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-gutter-xs">
+                    <span class="material-symbols-outlined text-light-muted text-[16px]" aria-hidden="true">chat</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted">Incoming WhatsApp Message</span>
+                  </div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-nums">10:42 AM</span>
+                </div>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">
+                  &#34;Dear Customer, your bank account KYC is <mark class="bg-high-risk-bg text-on-high-risk-bg px-1 rounded-sm">suspended today</mark>. Update PAN immediately at <span class="underline decoration-high-risk decoration-dashed text-on-high-risk-bg">kyc-verify-portal.in</span> or pay <mark class="bg-high-risk-bg text-on-high-risk-bg px-1 rounded-sm">₹10 verification fee</mark> within 30 mins.&#34;
+                </p>
+              </div>
+
+              <!-- AI Scanning Bar -->
+              <div class="flex items-center justify-between gap-gutter-md px-gutter-md py-gutter-sm rounded bg-teal-tint dark:bg-dark-surface-subtle border border-teal-border dark:border-dark-border-strong">
+                <div class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-light-primary dark:text-dark-primary text-[18px]" aria-hidden="true">troubleshoot</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Detected: Banking &amp; KYC Fraud Pattern</span>
+                </div>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary">3 signals found</span>
+              </div>
+
+              <!-- Detected Warning Signs -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col gap-1">
+                  <div class="flex items-center gap-1 text-on-high-risk-bg">
+                    <span class="material-symbols-outlined text-high-risk text-[16px]" aria-hidden="true">schedule</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Artificial Urgency</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">&#34;within 30 mins&#34;</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col gap-1">
+                  <div class="flex items-center gap-1 text-on-high-risk-bg">
+                    <span class="material-symbols-outlined text-high-risk text-[16px]" aria-hidden="true">link_off</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Unofficial Link</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Non-bank domain</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col gap-1">
+                  <div class="flex items-center gap-1 text-on-high-risk-bg">
+                    <span class="material-symbols-outlined text-high-risk text-[16px]" aria-hidden="true">payments</span>
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Fee Request</span>
+                  </div>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Banks never charge KYC</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Scanner Section -->
+      <section id="quick-scanner" class="py-section-lg bg-light-background dark:bg-dark-background">
+        <div class="max-w-4xl mx-auto px-page-margin-desktop">
+          <div class="text-center flex flex-col gap-gutter-sm mb-gutter-xl">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Check a Suspicious Message Right Now
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted max-w-prose mx-auto">
+              Paste any SMS, WhatsApp forward, email, or job offer below to inspect warning signs before you reply or click.
+            </p>
+          </div>
+
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-gutter-lg shadow-sm flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <label for="landing-scanner-input" data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">
+                Suspicious Message Text
+              </label>
+              <span id="landing-char-count" data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-nums">0 / 2,000 characters</span>
+            </div>
+
+            <textarea id="landing-scanner-input" rows="5" maxlength="2000" placeholder="Paste your suspicious SMS, WhatsApp message, email or job offer here..." class="w-full rounded-md border border-light-border dark:border-dark-border bg-light-background dark:bg-dark-background p-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-muted focus:border-primary-teal focus:ring-2 focus:ring-primary-teal/20 focus:outline-none"></textarea>
+
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <button id="landing-example-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-border dark:border-dark-border bg-light-surface-subtle dark:bg-dark-surface-subtle text-light-on-surface dark:text-dark-on-surface hover:bg-light-border transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-light-primary text-[18px]" aria-hidden="true">auto_awesome</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Try Example Message</span>
+                </button>
+                <button id="landing-clear-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md py-gutter-xs rounded border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-light-muted hover:text-light-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">backspace</span>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg">Clear</span>
+                </button>
+              </div>
+
+              <a href="/scan" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-primary-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-teal transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Analyze Message</span>
+              </a>
+            </div>
+
+            <!-- COMPONENT: alert-info -->
+            <div role="alert" data-component-id="alert-info" data-component-type="alert" data-component-variant="info" class="flex items-start gap-gutter-sm p-gutter-md rounded bg-info-bg border border-info-border text-on-info-bg">
+              <span class="material-symbols-outlined text-information text-[20px] shrink-0 mt-0.5" aria-hidden="true">info</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm flex-1">
+                Privacy Notice: Never submit passwords, OTPs, or UPI PINs. Messages are analyzed to detect scam patterns and are not stored without your consent.
+              </span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="py-section-lg bg-light-surface dark:bg-dark-surface border-y border-light-border dark:border-dark-border">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop">
+          <div class="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              How ScamShield Works
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+              Three clear steps to evaluate suspicious messages without needing any technical expertise.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <article class="h-full bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-md bg-teal-tint border border-teal-border flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">content_paste</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">1. Paste a suspicious message</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+                  Copy and paste any SMS, WhatsApp forward, email, or job offer. Remove personal bank details or OTPs first.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-md bg-teal-tint border border-teal-border flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">manage_search</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">2. AI analyses potential warning signs</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+                  ScamShield checks for urgency tactics, payment traps, fake domains, and social engineering cues in English and Hinglish.
+                </p>
+              </div>
+            </article>
+
+            <article class="h-full bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+              <div class="w-11 h-11 rounded-md bg-teal-tint border border-teal-border flex items-center justify-center text-light-primary">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">verified_user</span>
+              </div>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface dark:text-dark-on-surface">3. Get risk assessment &amp; next steps</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+                  Receive a plain-language risk level, highlighted phrases explaining why, and an actionable safety checklist.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Scam Categories Section -->
+      <section class="py-section-lg bg-light-background dark:bg-dark-background">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop">
+          <div class="flex flex-wrap items-end justify-between gap-gutter-md mb-gutter-xl">
+            <div class="max-w-2xl flex flex-col gap-gutter-xs">
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+                Common Scam Patterns We Help You Spot
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+                Explore real-world fraud tactics targeting Indian and global digital users.
+              </p>
+            </div>
+            <a href="/awareness" class="inline-flex items-center gap-gutter-xs text-light-primary dark:text-dark-primary hover:underline">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Scam Awareness Hub</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">qr_code_scanner</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">UPI Scams</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Fake collect requests and QR refund traps.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">account_balance</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Banking &amp; KYC Fraud</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Urgent PAN or account suspension alerts.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">work_alert</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fake Job Offers</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Upfront registration fees and task scams.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">school</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fake Internships</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Paid certificate traps targeting students.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">phishing</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Phishing Messages</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Lookalike login links stealing credentials.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">trending_up</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Investment Scams</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Guaranteed daily return Telegram groups.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">local_shipping</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fake Courier Messages</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Customs or address-update fee links.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">redeem</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Lottery &amp; Rewards</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Unexpected prize claims needing processing fees.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">gavel</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Digital Arrest Scams</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Fake police or customs video call intimidation.</p>
+            </a>
+            <a href="/awareness" class="h-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-md p-gutter-md flex flex-col gap-gutter-sm hover:border-primary-teal transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-light-primary text-[22px]" aria-hidden="true">policy</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Fake Govt Schemes</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Impersonated subsidy or welfare portals.</p>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why ScamShield Section -->
+      <section class="py-section-lg bg-light-surface dark:bg-dark-surface border-y border-light-border dark:border-dark-border">
+        <div class="max-w-7xl mx-auto px-page-margin-desktop">
+          <div class="max-w-2xl mb-gutter-xl flex flex-col gap-gutter-xs">
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface">
+              Why ScamShield
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+              Built for clarity and everyday trust—without technical jargon or invasive tracking.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">psychology</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">AI-powered contextual analysis</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Evaluates intent, urgency, and impersonation cues beyond simple keyword matching.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">rule</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Rule-based scam detection</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Cross-checks known fraud patterns like UPI collect traps and fee-for-job offers.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">translate</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Multilingual support</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Supports English, Hindi, and Hinglish messages commonly circulated on messaging apps.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">privacy_tip</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Privacy-conscious processing</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">No account required for basic scanning, with clear warnings against sharing sensitive secrets.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">task_alt</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Actionable safety recommendations</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Gives step-by-step verification and reporting actions tailored to the detected risk.</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-md">
+              <span class="material-symbols-outlined text-light-primary text-[24px] shrink-0" aria-hidden="true">accessibility_new</span>
+              <div class="flex flex-col gap-1">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Easy-to-use interface</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Designed for students, job seekers, and senior citizens with zero cybersecurity jargon.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Cybercrime Reporting Section -->
+      <section class="py-section-sm bg-light-background dark:bg-dark-background">
+        <div class="max-w-5xl mx-auto px-page-margin-desktop">
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-high-risk-bg border border-high-risk-border rounded-lg p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-high-risk text-[24px]" aria-hidden="true">emergency</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-high-risk-bg">Official Indian Reporting Resources</span>
+              </div>
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-high-risk-bg">
+                Already a Victim of Online Fraud?
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-high-risk-bg max-w-prose">
+                If you have already shared an OTP or transferred money, contact your bank or payment provider immediately to freeze the transaction, then report the incident.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-lg pt-gutter-xs">
+                <div class="flex items-center gap-gutter-xs text-on-high-risk-bg">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">call</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md tabular-nums">Helpline: 1930</span>
+                </div>
+                <div class="flex items-center gap-gutter-xs text-on-high-risk-bg">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">language</span>
+                  <span data-design-text-token="title-md" class="font-title text-title-md">cybercrime.gov.in</span>
+                </div>
+              </div>
+            </div>
+
+            <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-high-risk text-light-on-primary hover:bg-on-high-risk-bg shrink-0 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">open_in_new</span>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Report Cybercrime</span>
+            </a>
+          </article>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section class="py-section-lg bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border">
+        <div class="max-w-3xl mx-auto px-page-margin-desktop">
+          <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface mb-gutter-xl text-center">
+            Frequently Asked Questions
+          </h2>
+          <div class="flex flex-col divide-y divide-light-border dark:divide-dark-border border-y border-light-border dark:border-dark-border">
+            <details class="py-gutter-md group" open>
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">What is ScamShield?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                ScamShield is an AI-powered digital safety assistant that helps you spot warning signs in suspicious SMS, WhatsApp messages, emails, and job offers before you click or send money.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">How does scam detection work?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                It combines rule-based fraud indicators with AI contextual analysis to identify urgency pressure, upfront fee requests, impersonated brands, and suspicious links.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Is ScamShield free?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                Yes. Basic message scanning is free and does not require creating an account.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Is my message stored?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                ScamShield is designed with privacy first. Avoid submitting passwords, OTPs, or UPI PINs. See our Privacy Policy for full details on processing.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Can ScamShield guarantee that a message is safe?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                No. ScamShield highlights potential warning signs and provides risk guidance, not guaranteed fraud verification. Always verify important requests independently.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">What should I do if I have already transferred money?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                Contact your bank or UPI app immediately to report the unauthorized transaction, call India&#39;s Cybercrime Helpline at 1930, and file a complaint at cybercrime.gov.in.
+              </p>
+            </details>
+            <details class="py-gutter-md group">
+              <summary class="flex items-center justify-between cursor-pointer list-none gap-gutter-md">
+                <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Does ScamShield support Hindi and Hinglish?</span>
+                <span class="material-symbols-outlined text-light-muted group-open:rotate-180 transition-transform duration-state-change" aria-hidden="true">expand_more</span>
+              </summary>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted mt-gutter-sm">
+                Yes. You can switch the interface between English and Hindi, and paste messages written in English, Hindi, or Hinglish.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-primary-navy text-dark-on-surface py-section-sm border-t border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-dark-surface-subtle stroke-secondary-teal" stroke-width="2"></path>
+                <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+              <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-dark-on-surface">ScamShield</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">
+              Think Before You Click. AI-powered digital fraud prevention and awareness for everyday users.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Product</h3>
+            <a href="/scan" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Message Scanner</a>
+            <a href="/scan/url" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">URL Scanner (Soon)</a>
+            <a href="/scan/image" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Screenshot Scanner (Soon)</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Resources</h3>
+            <a href="/awareness" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Scam Awareness</a>
+            <a href="/privacy" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">Privacy Policy</a>
+            <a href="/about" data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted hover:text-dark-on-surface">About Us</a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-dark-on-surface">Official Reporting (India)</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted tabular-nums">Cybercrime Helpline: 1930</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">Portal: cybercrime.gov.in</p>
+          </div>
+        </div>
+
+        <div class="pt-gutter-lg border-t border-dark-border flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md">
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-dark-muted">
+            Disclaimer: ScamShield provides AI-assisted risk guidance, not guaranteed fraud verification. Always verify sensitive requests independently.
+          </p>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-dark-muted shrink-0">© 2026 ScamShield</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var themeBtn = document.getElementById('theme-toggle');
+      var themeIcon = document.getElementById('theme-icon');
+      if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      var textarea = document.getElementById('landing-scanner-input');
+      var counter = document.getElementById('landing-char-count');
+      var exampleBtn = document.getElementById('landing-example-btn');
+      var clearBtn = document.getElementById('landing-clear-btn');
+      var sampleText = "Congratulations! You are selected for Amazon Work From Home Data Entry job. Daily earning Rs. 3,500-5,000. Pay Rs. 999 refundable registration fee via UPI today to confirm your slot. Limited seats, reply within 2 hours!";
+
+      function updateCount() {
+        if (textarea && counter) {
+          counter.textContent = textarea.value.length.toLocaleString() + " / 2,000 characters";
+        }
+      }
+      if (textarea) textarea.addEventListener('input', updateCount);
+      if (exampleBtn && textarea) {
+        exampleBtn.addEventListener('click', function () {
+          textarea.value = sampleText;
+          updateCount();
+        });
+      }
+      if (clearBtn && textarea) {
+        clearBtn.addEventListener('click', function () {
+          textarea.value = '';
+          updateCount();
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
