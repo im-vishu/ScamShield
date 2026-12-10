@@ -1,0 +1,208 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzing Your Message — ScamShield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-primary-navy stroke-primary-teal" stroke-width="2"></path>
+            <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ScamShield</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">Scan in progress</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 flex items-center justify-center px-page-margin-desktop py-section-lg">
+      <article class="w-full max-w-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-xl p-gutter-xl shadow-sm flex flex-col items-center gap-gutter-lg text-center">
+
+        <!-- Subtle Shield Scanning Visual -->
+        <div class="w-20 h-20 rounded-full bg-teal-tint border border-teal-border flex items-center justify-center relative">
+          <svg width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-light-surface stroke-light-primary" stroke-width="2"></path>
+            <path d="M11 16H21" class="stroke-secondary-teal" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">
+            Analyzing Your Message...
+          </h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted dark:text-dark-muted">
+            Evaluating language patterns, urgency signals, and common fraud indicators.
+          </p>
+        </div>
+
+        <!-- Step Progress List (No fake percentages or completion times) -->
+        <div class="w-full flex flex-col gap-gutter-sm text-left bg-light-background dark:bg-dark-background border border-light-border dark:border-dark-border rounded-lg p-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-low-risk text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Checking suspicious patterns</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-low-risk text-[20px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Identifying social engineering signals</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">pending</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Analysing message context</span>
+          </div>
+          <div class="flex items-center gap-gutter-sm">
+            <span class="material-symbols-outlined text-light-muted text-[20px]" aria-hidden="true">radio_button_unchecked</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-muted">Preparing safety recommendations</span>
+          </div>
+        </div>
+
+        <!-- Helpful Cybersecurity Tip -->
+        <div role="status" class="w-full flex items-start gap-gutter-sm p-gutter-md rounded-md bg-info-bg border border-info-border text-on-info-bg text-left">
+          <span class="material-symbols-outlined text-information text-[20px] shrink-0 mt-0.5" aria-hidden="true">lightbulb</span>
+          <div class="flex flex-col gap-0.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md">Safety Tip</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm">
+              Legitimate banks, courier services, and employers never ask you to pay a fee or enter a UPI PIN to receive money or confirm a job offer.
+            </span>
+          </div>
+        </div>
+
+        <!-- Cancel Action -->
+        <a href="/scan" data-component-id="button-outline" data-component-type="button" data-component-variant="tertiary" class="inline-flex items-center justify-center gap-gutter-sm min-h-[44px] px-gutter-lg py-gutter-sm rounded border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Cancel Analysis</span>
+        </a>
+      </article>
+    </main>
+  </div>
+
+
+</body></html>
