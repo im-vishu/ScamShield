@@ -1,0 +1,25 @@
+{
+  "name": "@scamshield/server",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "express": "5.3.0",
+    "helmet": "8.3.0",
+    "express-rate-limit": "8.7.5",
+    "zod": "4.6.7",
+    "pino": "10.4.0"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "supertest": "7.3.2",
+    "@types/supertest": "7.2.1"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js",
+    "dev": "node --watch dist/main.js",
+    "watch:build": "tsc -p tsconfig.json --watch",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit --strict --noUncheckedIndexedAccess --exactOptionalPropertyTypes --verbatimModuleSyntax --skipLibCheck --target ES2022 --module NodeNext --moduleResolution NodeNext --types node tests/config.test.ts tests/app.test.ts"
+  }
+}
