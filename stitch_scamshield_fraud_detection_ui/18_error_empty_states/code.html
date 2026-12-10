@@ -1,0 +1,259 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Error &amp; Empty States — ScamShield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-primary-navy stroke-primary-teal" stroke-width="2"></path>
+            <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ScamShield</span>
+        </a>
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-muted">System States Reference</span>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-sm">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+        <div class="flex flex-col gap-1">
+          <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Error &amp; Empty States</h1>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted">Consistent recovery-focused states across the ScamShield application.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-primary text-[28px]" aria-hidden="true">explore_off</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">404 — Page Not Found</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">The page you requested does not exist or may have moved.</p>
+            </div>
+            <a href="/" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-primary text-light-on-primary self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Return Home</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-high-risk text-[28px]" aria-hidden="true">dns</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Server Error (500)</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Something went wrong on our end while loading this page.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Reload Page</span></button>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-suspicious-risk text-[28px]" aria-hidden="true">cloud_off</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">AI Service Unavailable</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Automated analysis is temporarily unavailable. Check our manual red-flag checklist.</p>
+            </div>
+            <a href="/awareness" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">View Safety Checklist</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-high-risk text-[28px]" aria-hidden="true">wifi_off</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Network Connection Error</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Unable to reach ScamShield. Check your internet connection and try again.</p>
+            </div>
+            <button type="button" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-primary text-light-on-primary self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Retry Connection</span></button>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-suspicious-risk text-[28px]" aria-hidden="true">error_outline</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Invalid Input</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Please enter a valid message or web address without unsupported characters.</p>
+            </div>
+            <a href="/scan" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Edit Input</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-information text-[28px]" aria-hidden="true">chat_bubble_outline</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Empty Message</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Paste a suspicious SMS, WhatsApp text, or email before starting an analysis.</p>
+            </div>
+            <a href="/scan" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Try Example Message</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-suspicious-risk text-[28px]" aria-hidden="true">text_fields</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Message Too Long</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Messages are limited to 2,500 characters. Trim extra email threads and try again.</p>
+            </div>
+            <a href="/scan" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Trim Message</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-suspicious-risk text-[28px]" aria-hidden="true">speed</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Rate Limit Exceeded</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Too many scans in a short period. Please wait a minute before scanning again.</p>
+            </div>
+            <a href="/awareness" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Read Scam Guides</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-muted text-[28px]" aria-hidden="true">history</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Scan History</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">You haven&#39;t saved any message scans yet. Start your first check below.</p>
+            </div>
+            <a href="/scan" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded bg-light-primary text-light-on-primary self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Scan a Message</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-light-muted text-[28px]" aria-hidden="true">search_off</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">No Search Results</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">No scam guides matched your search. Try clearing filters or using a broader term.</p>
+            </div>
+            <a href="/awareness" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Reset Filters</span></a>
+          </article>
+
+          <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="material-symbols-outlined text-high-risk text-[28px]" aria-hidden="true">broken_image</span>
+              <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Failed Image Upload</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Could not process that file. Use PNG, JPG, or WEBP under 5 MB.</p>
+            </div>
+            <a href="/scan/image" class="inline-flex items-center justify-center min-h-[40px] px-gutter-md rounded border border-light-border bg-light-surface-subtle text-light-on-surface self-start"><span data-design-text-token="label-md" class="font-label text-label-md">Choose Another File</span></a>
+          </article>
+        </div>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
