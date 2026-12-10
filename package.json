@@ -1,0 +1,35 @@
+{
+  "name": "scamshield",
+  "version": "0.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server",
+    "shared"
+  ],
+  "engines": {
+    "node": ">=22.23.1 <23",
+    "npm": "10.9.8"
+  },
+  "packageManager": "npm@10.9.8",
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "22.20.7",
+    "eslint": "10.16.0",
+    "prettier": "3.10.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.75.0",
+    "vitest": "5.1.2",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "jsdom": "31.0.1"
+  },
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit --project tsconfig.base.json && tsc --noEmit --project shared/tsconfig.json && tsc --noEmit -p client/tsconfig.json && tsc --noEmit -p client/tsconfig.tools.json && npm run typecheck -w @scamshield/server",
+    "lint": "eslint eslint.config.mjs vitest.config.ts shared/src shared/tests client/src client/vite.config.ts server/src server/tests",
+    "format:check": "prettier --check README.md package.json shared/package.json tsconfig.base.json shared/tsconfig.json .prettierrc.json eslint.config.mjs vitest.config.ts shared/src shared/tests client/src client/package.json client/index.html client/tsconfig.json client/tsconfig.tools.json client/vite.config.ts MEMORY.md server/src server/tests server/package.json server/tsconfig.json",
+    "test:unit": "vitest run --project shared",
+    "test:client": "vitest run --project client",
+    "test:server": "vitest run --project server"
+  }
+}
