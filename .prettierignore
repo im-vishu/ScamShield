@@ -1,0 +1,8 @@
+node_modules/
+**/dist/
+coverage/
+*.pdf
+stitch_scamshield_fraud_detection_ui/
+package-lock.json
+.env
+.env.*
