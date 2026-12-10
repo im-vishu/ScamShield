@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analysis Results: High Risk — ScamShield (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Mobile Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-border">
+      <div class="px-page-margin-mobile h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="/scan" class="inline-flex items-center gap-gutter-xs text-light-on-surface min-h-[44px]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Scan Again</span>
+        </a>
+        <span data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Risk Report</span>
+        <button type="button" aria-label="Share result" class="inline-flex items-center justify-center w-11 h-11 rounded border border-light-border bg-light-surface text-light-on-surface">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">share</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="flex-1 px-page-margin-mobile py-gutter-lg flex flex-col gap-gutter-lg">
+      <!-- Status & Timestamp -->
+      <div class="flex items-center justify-between">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Analysis Complete</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-muted tabular-nums">Dec 07, 9:24 PM</span>
+      </div>
+
+      <!-- High Risk Summary Card -->
+      <article class="bg-high-risk-bg border border-high-risk-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-high-risk text-light-on-primary">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">error</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">HIGH RISK</span>
+          </span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-high-risk-bg tabular-nums">5 / 5 Signals</span>
+        </div>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-high-risk-bg">
+          Recruitment Fraud Detected
+        </h1>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-high-risk-bg">
+          Multiple warning signs found, including upfront payment requests and unrealistic daily salary promises.
+        </p>
+      </article>
+
+      <!-- Recommended Actions -->
+      <section class="bg-light-surface border border-light-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Recommended Actions</h2>
+        <ul class="flex flex-col gap-gutter-xs">
+          <li class="flex items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-high-risk text-[18px] mt-0.5" aria-hidden="true">block</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Do not transfer money or pay any fee.</span>
+          </li>
+          <li class="flex items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-high-risk text-[18px] mt-0.5" aria-hidden="true">lock</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Do not share OTPs, UPI PINs, or Aadhaar copies.</span>
+          </li>
+          <li class="flex items-start gap-gutter-xs">
+            <span class="material-symbols-outlined text-light-primary text-[18px] mt-0.5" aria-hidden="true">verified</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface">Verify directly on the company&#39;s official website.</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Warning Signs -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Detected Warning Signs</h2>
+        <article class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-on-high-risk-bg">
+            <span class="material-symbols-outlined text-high-risk text-[18px]" aria-hidden="true">payments</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg">Upfront Registration Fee</h3>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Legitimate employers never ask for a security deposit via UPI.</p>
+        </article>
+        <article class="bg-light-surface border border-light-border rounded-md p-gutter-md flex flex-col gap-1">
+          <div class="flex items-center gap-1.5 text-on-high-risk-bg">
+            <span class="material-symbols-outlined text-high-risk text-[18px]" aria-hidden="true">trending_up</span>
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg">Unrealistic Salary Promise</h3>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">&#34;Earn Rs. 4,500 daily&#34; for basic data entry is a classic scam lure.</p>
+        </article>
+      </section>
+
+      <!-- Emergency Reporting -->
+      <article class="bg-high-risk-bg border border-high-risk-border rounded-lg p-gutter-md flex flex-col gap-gutter-sm">
+        <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-high-risk-bg">Already Transferred Money?</span>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-high-risk-bg">
+          Contact your bank immediately, call Helpline 1930, or report at cybercrime.gov.in.
+        </p>
+        <a href="https://cybercrime.gov.in" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-high-risk text-light-on-primary">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Report Cybercrime</span>
+        </a>
+      </article>
+
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">
+        Disclaimer: ScamShield identifies potential warning signs and cannot guarantee whether a message is genuine.
+      </p>
+    </main>
+  </div>
+
+
+</body></html>
