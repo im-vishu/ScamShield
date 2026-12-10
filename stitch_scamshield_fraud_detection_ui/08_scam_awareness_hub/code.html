@@ -1,0 +1,329 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scam Awareness Hub — ScamShield</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#0F172A',
+        'primary-teal': '#0D9488',
+        'secondary-teal': '#14B8A6',
+        'low-risk': '#16A34A',
+        'suspicious-risk': '#D97706',
+        'high-risk': '#DC2626',
+        'information': '#2563EB',
+        'teal-tint': '#F2FFFC',
+        'teal-border': '#89F5E7',
+        'teal-deep': '#006A61',
+        'on-teal-deep': '#FFFFFF',
+        'low-risk-bg': '#F6FFF1',
+        'on-low-risk-bg': '#005320',
+        'low-risk-border': '#7FFC97',
+        'suspicious-risk-bg': '#FFEDE3',
+        'on-suspicious-risk-bg': '#6E3900',
+        'suspicious-risk-border': '#FFDCC3',
+        'high-risk-bg': '#FFEDEA',
+        'on-high-risk-bg': '#93000B',
+        'high-risk-border': '#FFDAD6',
+        'info-bg': '#EEF0FF',
+        'on-info-bg': '#003EA8',
+        'info-border': '#DBE1FF',
+        'light-background': '#F8FAFC',
+        'light-on-background': '#0F172A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#0F172A',
+        'light-surface-subtle': '#F1F5F9',
+        'light-on-surface-subtle': '#334155',
+        'light-primary': '#006A61',
+        'light-on-primary': '#FFFFFF',
+        'light-secondary': '#0F172A',
+        'light-on-secondary': '#FFFFFF',
+        'light-muted': '#64748B',
+        'light-border': '#E2E8F0',
+        'light-border-strong': '#CBD5E1',
+        'dark-background': '#0B1120',
+        'dark-on-background': '#F8FAFC',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F8FAFC',
+        'dark-surface-subtle': '#1E293B',
+        'dark-on-surface-subtle': '#CBD5E1',
+        'dark-primary': '#14B8A6',
+        'dark-on-primary': '#00201D',
+        'dark-secondary': '#E2E8F0',
+        'dark-on-secondary': '#0F172A',
+        'dark-muted': '#94A3B8',
+        'dark-border': '#1E293B',
+        'dark-border-strong': '#334155',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-sm': '48px',
+        'section-lg': '80px',
+        'page-margin-mobile': '16px',
+        'page-margin-desktop': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.35px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'body-hindi': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Shared Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-border dark:border-dark-border">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="/" class="flex items-center gap-gutter-sm shrink-0">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z" class="fill-primary-navy stroke-primary-teal" stroke-width="2"></path>
+            <path d="M11.5 16.2L14.5 19.2L21 12.7" class="stroke-secondary-teal" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">ScamShield</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-gutter-lg">
+          <a href="/" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">Home</a>
+          <a href="/scan" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">Scan Message</a>
+          <a href="/awareness" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Scam Awareness</a>
+          <a href="/#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">How It Works</a>
+          <a href="/about" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-subtle hover:text-light-on-surface">About</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <div class="inline-flex items-center rounded border border-light-border bg-light-surface-subtle p-0.5">
+            <button type="button" class="px-gutter-sm py-1 rounded-sm bg-light-surface text-light-on-surface shadow-sm"><span data-design-text-token="label-sm" class="font-label text-label-sm">EN</span></button>
+            <button type="button" class="px-gutter-sm py-1 rounded-sm text-light-on-surface-subtle"><span data-design-text-token="label-sm" class="font-label text-label-sm">हिं</span></button>
+          </div>
+          <a href="/scan" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded bg-light-primary text-light-on-primary">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Scan Now</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 py-section-sm">
+      <div class="max-w-7xl mx-auto px-page-margin-desktop flex flex-col gap-gutter-xl">
+
+        <!-- Hero Header + Search -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Stay Informed. Stay Protected.
+            </h1>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-muted">
+              Learn how common digital scams operate, what red flags to look for, and practical steps to protect yourself and your family.
+            </p>
+          </div>
+
+          <div class="w-full md:w-80 relative flex items-center">
+            <span class="material-symbols-outlined text-light-muted text-[20px] absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <label for="awareness-search" class="sr-only">Search scam guides</label>
+            <input id="awareness-search" type="search" placeholder="Search UPI, KYC, job offer..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded border border-light-border bg-light-surface text-body-md text-light-on-surface placeholder:text-light-muted focus:border-primary-teal focus-visible:ring-2 focus-visible:ring-primary-teal focus:outline-none">
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="Scam category filters">
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-full bg-light-primary text-light-on-primary"><span data-design-text-token="label-md" class="font-label text-label-md">All Categories</span></button>
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">UPI &amp; Banking</span></button>
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Jobs &amp; Internships</span></button>
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Digital Arrest</span></button>
+          <button type="button" class="min-h-[40px] px-gutter-md rounded-full border border-light-border bg-light-surface text-light-on-surface hover:bg-light-surface-subtle"><span data-design-text-token="label-md" class="font-label text-label-md">Phishing &amp; Courier</span></button>
+        </div>
+
+        <!-- Featured Awareness Article -->
+        <article class="bg-light-surface border border-light-border rounded-xl p-gutter-xl shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-8 flex flex-col gap-gutter-sm">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary">Featured Safety Guide</span>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">
+              How &#34;Digital Arrest&#34; Scams Work — And Why Police Never Conduct Interrogations on Video Calls
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-muted max-w-prose">
+              Fraudsters impersonate law enforcement or customs officials over WhatsApp or Skype, claiming a parcel in your name contains illegal items and demanding money to &#34;clear&#34; your case.
+            </p>
+            <div class="pt-gutter-xs">
+              <a href="/awareness/digital-arrest" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-lg rounded bg-light-primary text-light-on-primary hover:bg-primary-navy transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Read Full Guide</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-4 bg-teal-tint border border-teal-border rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Key Takeaway</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-subtle">
+              Indian law enforcement agencies never place citizens under &#34;digital arrest&#34; or ask for money transfers to close an investigation. Hang up immediately and call 1930.
+            </p>
+          </div>
+        </article>
+
+        <!-- 10 Scam Category Educational Cards -->
+        <section class="flex flex-col gap-gutter-md">
+          <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Scam Categories</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">qr_code_scanner</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">UPI Fraud</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Scammers send collect requests or QR codes claiming you will receive a refund or prize.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Asking for UPI PIN to receive money</p>
+              </div>
+              <a href="/awareness/upi-fraud" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">account_balance</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Banking Fraud</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Fake alerts about unauthorized transactions tricking you into sharing card details or OTPs.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Asking for OTP to cancel a debit</p>
+              </div>
+              <a href="/awareness/banking-fraud" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">verified_user</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">KYC Scams</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Urgent SMS warnings that your bank or SIM will be blocked unless you update PAN/KYC via a link.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: 24-hour account block threats</p>
+              </div>
+              <a href="/awareness/kyc-scams" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">work_alert</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fake Job Offers</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Unsolicited remote job messages promising high daily pay after a refundable registration fee.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Upfront fee for offer letter</p>
+              </div>
+              <a href="/awareness/fake-jobs" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">trending_up</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Investment Scams</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Telegram or WhatsApp groups promising guaranteed daily stock, crypto, or task returns.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Guaranteed risk-free profits</p>
+              </div>
+              <a href="/awareness/investment-scams" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">gavel</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Digital Arrest Scams</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Impersonators posing as police or CBI on video calls to extort money under threat of arrest.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Demanding secrecy on video call</p>
+              </div>
+              <a href="/awareness/digital-arrest" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">phishing</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Phishing</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Lookalike login pages sent via email or SMS to steal banking, email, or social passwords.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Misspelled brand domain names</p>
+              </div>
+              <a href="/awareness/phishing" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">shopping_bag</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Online Shopping Fraud</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Fake discount stores offering electronics at 80% off with prepaid-only UPI checkout.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Unrealistic discounts, no COD</p>
+              </div>
+              <a href="/awareness/shopping-fraud" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">local_shipping</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Courier Scams</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Messages claiming a package is held at customs or needs a small address-update fee.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Small fee via unknown link</p>
+              </div>
+              <a href="/awareness/courier-scams" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+
+            <article class="h-full bg-light-surface border border-light-border rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <span class="material-symbols-outlined text-light-primary text-[24px]" aria-hidden="true">policy</span>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Fake Govt Schemes</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-muted">Viral forwards promising free laptops, subsidies, or cash grants through non-gov.in sites.</p>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-suspicious-risk-bg bg-suspicious-risk-bg px-gutter-sm py-1 rounded-sm self-start">Red flag: Non-official domain (not .gov.in)</p>
+              </div>
+              <a href="/awareness/govt-schemes" class="inline-flex items-center gap-1 text-light-primary hover:underline"><span data-design-text-token="label-lg" class="font-label text-label-lg">Learn More</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span></a>
+            </article>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
