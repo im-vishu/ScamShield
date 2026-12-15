@@ -1,66 +1,155 @@
-import { MESSAGE_GRAPHEME_LIMIT } from '@scamshield/shared';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import type { MouseEvent } from 'react';
+import { PublicShell } from './components/PublicShell';
+import { internalDestination, matchRoute } from './navigation';
+import { HomePage } from './pages/HomePage';
+import { NotFoundPage } from './pages/NotFoundPage';
+import { ScannerPage } from './pages/ScannerPage';
+import { copy, type InterfaceLanguage, type ExplanationLanguage } from './i18n';
 
+import { ResultPage } from './pages/ResultPage';
+import type { ExampleId } from './scanner/types';
+import { AwarenessPage } from './pages/AwarenessPage';
+import { ArticlePage } from './pages/ArticlePage';
+import { PrivacyPage } from './pages/PrivacyPage';
+import { AboutPage } from './pages/AboutPage';
+import { upiArticle } from './content/awareness';
+function documentPath(location: Location | URL) {
+  return location.pathname + location.search;
+}
+function readLocation(focus: boolean): {
+  route: ReturnType<typeof matchRoute>;
+  hash: string;
+  focus: boolean;
+} {
+  return {
+    route: matchRoute(window.location.pathname),
+    hash: window.location.hash,
+    focus,
+  };
+}
 export function App() {
+  const [page, setPage] = useState(() => readLocation(false));
+  const currentPath = useRef(documentPath(window.location));
+  const [language, setLanguage] = useState<InterfaceLanguage>('en');
+  const [explanation, onExplanation] = useState<ExplanationLanguage>('en');
+  const [draft, onDraft] = useState('');
+  const [example, setExample] = useState<ExampleId | null>(null);
+  const text = copy[language];
+  useEffect(() => {
+    const sync = () => {
+      const nextPath = documentPath(window.location);
+      if (currentPath.current !== nextPath) {
+        currentPath.current = nextPath;
+        onDraft('');
+        setExample(null);
+      }
+      setPage(readLocation(true));
+    };
+    const clearOnLeave = () =>
+      flushSync(() => {
+        onDraft('');
+        setExample(null);
+      });
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    window.addEventListener('pagehide', clearOnLeave);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+      window.removeEventListener('pagehide', clearOnLeave);
+    };
+  }, []);
+  useLayoutEffect(() => {
+    document.documentElement.lang = language;
+    const titles = {
+      home: text.homeTitle,
+      scan: text.scannerHeading,
+      result: text.example,
+      awareness: text.awareness,
+      article: upiArticle.content[language].title,
+      privacy: text.privacyTitle,
+      about: text.about,
+      'not-found': text.missing,
+    };
+    document.title =
+      page.route === 'home'
+        ? titles.home
+        : titles[page.route] + ' — ScamShield';
+  }, [language, page.route, text]);
+  useLayoutEffect(() => {
+    const target =
+      page.hash === '#how-it-works' && page.route === 'home'
+        ? 'how-it-works'
+        : page.hash === '#main-content'
+          ? 'main-content'
+          : 'page-heading';
+    if (page.focus || page.hash) {
+      const el = document.getElementById(target);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView?.({ block: 'start' });
+    }
+  }, [page]);
+  function go(path: string) {
+    window.history.pushState(null, '', path);
+    currentPath.current = documentPath(window.location);
+    setPage(readLocation(true));
+  }
+  function navigate(event: MouseEvent<HTMLElement>) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[href]');
+    if (!link) return;
+    const url = internalDestination(event, link);
+    if (!url) return;
+    event.preventDefault();
+    if (url.href !== window.location.href) {
+      if (documentPath(url) !== currentPath.current) {
+        onDraft('');
+        setExample(null);
+      }
+      go(url.pathname + url.hash);
+    } else setPage(readLocation(true));
+  }
+  const composer = { text, draft, onDraft, explanation, onExplanation };
   return (
-    <>
-      <a className="skip-link" href="#main-content">
-        Skip to main content
-      </a>
-      <header className="border-b border-line bg-white">
-        <div className="page-width flex min-h-16 items-center gap-3 font-heading text-xl font-bold">
-          <svg
-            aria-hidden="true"
-            width="32"
-            height="32"
-            viewBox="0 0 32 32"
-            fill="none"
-          >
-            <path
-              d="M16 2.5L5 7V14.8C5 21.8 9.7 28.2 16 30C22.3 28.2 27 21.8 27 14.8V7L16 2.5Z"
-              fill="#0F172A"
-              stroke="#0D9488"
-              strokeWidth="2"
-            />
-            <path
-              d="M11.5 16.2L14.5 19.2L21 12.7"
-              stroke="#14B8A6"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-          ScamShield
-        </div>
-      </header>
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="page-width py-12 md:py-20"
-      >
-        <h1 className="max-w-3xl font-heading text-3xl font-bold tracking-tight md:text-5xl">
-          Think Before You Click.
-        </h1>
-        <p className="mt-4 max-w-prose leading-relaxed">
-          Received an unexpected request for money or personal details? Pause
-          and verify it through a contact you already trust.
-        </p>
-        <section
-          aria-labelledby="privacy-heading"
-          className="mt-8 max-w-prose rounded-xl border border-line bg-white p-5 md:p-6"
-        >
-          <h2
-            id="privacy-heading"
-            className="font-heading text-xl font-semibold"
-          >
-            Before sharing a message
-          </h2>
-          <p className="mt-2 leading-relaxed">
-            Remove passwords, one-time codes, UPI PINs and bank details. The
-            message limit is {MESSAGE_GRAPHEME_LIMIT.toLocaleString('en-IN')}{' '}
-            characters.
-          </p>
-        </section>
-      </main>
-    </>
+    <PublicShell
+      route={page.route}
+      text={text}
+      language={language}
+      onLanguage={setLanguage}
+      locationKey={page}
+      onNavigate={navigate}
+    >
+      {page.route === 'home' ? (
+        <HomePage {...composer} onContinue={() => go('/scan')} />
+      ) : page.route === 'scan' ? (
+        <ScannerPage
+          {...composer}
+          onExample={(id) => {
+            onDraft('');
+            setExample(id);
+            go('/scan/result');
+          }}
+        />
+      ) : page.route === 'result' ? (
+        <ResultPage
+          id={example}
+          text={text}
+          language={explanation}
+          onLanguage={onExplanation}
+        />
+      ) : page.route === 'awareness' ? (
+        <AwarenessPage language={language} />
+      ) : page.route === 'article' ? (
+        <ArticlePage language={language} />
+      ) : page.route === 'privacy' ? (
+        <PrivacyPage text={text} />
+      ) : page.route === 'about' ? (
+        <AboutPage text={text} />
+      ) : (
+        <NotFoundPage text={text} />
+      )}
+    </PublicShell>
   );
 }

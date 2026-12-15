@@ -2,7 +2,7 @@
 
 ## Last Updated
 
-2026-12-10. Phase 4 Batch 4B and Batch 5A accepted. Batch 5B.1-R accepted. Batch 5B.1-RB restored the accepted dependency baseline. Database implementation remains blocked.
+2026-12-11. Phase 4 Batch 5C-E records the accepted database architecture. Live dependency adoption awaits approval. Database integration remains blocked.
 
 ## Project Overview
 
@@ -18,11 +18,11 @@ Consult ScamShield_Master_Prompt_Updated.pdf, 20_Fixes_Launch_Checklist.pdf, the
 
 ## Architecture Decisions
 
-React, Vite and locally compiled Tailwind preserve the light-first Stitch design. Both tiers can use the shared 2,500-grapheme limit without changing user input. Express separates application construction from startup. Injected readiness supports cancellation and bounds outstanding work. Node watches compiled TypeScript. PostgreSQL 17 with Prisma and rootless Podman is proposed for isolated development and test databases. Future scanning combines local rules with sanitized Gemini requests and an unavailable outcome.
+React, Vite and locally compiled Tailwind preserve the light-first Stitch design. Both tiers can use the shared 2,500-grapheme limit without changing user input. Express separates application construction from startup. Injected readiness supports cancellation and bounds outstanding work. Node watches compiled TypeScript. PostgreSQL 17 with direct node-postgres access and reviewed SQL migrations is approved. The planned development and test clusters are separate. See the [database architecture decision](docs/decisions/0001-direct-postgresql.md). Future scanning combines local rules with sanitized Gemini requests and an unavailable outcome.
 
 ## Completed Batches
 
-Batch 1 established the workspace and guardrails. Batch 2A reviewed tooling and Unicode dependencies. Batch 2B delivered shared validation and tests. Batch 3A reviewed frontend dependencies. Batch 3B delivered the React foundation. Batch 4A reviewed backend dependencies. See Current Batch Status for 4B.
+Batch 1 established the workspace and guardrails. Batch 2A reviewed tooling and Unicode dependencies. Batch 2B delivered shared validation and tests. Batch 3A reviewed frontend dependencies. Batch 3B delivered the React foundation. Batch 4A reviewed backend dependencies. Batch 4B delivered the Express foundation.
 
 ## Approved Dependencies
 
@@ -49,7 +49,7 @@ Compiled loopback checks verified unhealthy and draining 503s, deadline cancella
 
 ## Known Limitations and Technical Debt
 
-No initial Git commit. Full Sigstore certificate-chain verification, license attribution, browser Unicode parity, WCAG 2.2 AA, production TLS/proxy configuration, distributed rate limiting and production capacity remain open. Database readiness, restore drills, Gemini, scanner, authentication, account deletion and history are future work.
+The verified Git baseline is main at `75c7004dd298fdf42ce37fa84c279785003f8b1d`. Full Sigstore certificate-chain verification, license attribution, browser Unicode parity, WCAG 2.2 AA, production TLS/proxy configuration, distributed rate limiting and production capacity remain open. Database readiness, restore drills, Gemini, scanner, authentication, account deletion and history are future work.
 
 ## Batch 5B.1 checkpoint before remediation
 
@@ -57,7 +57,7 @@ Batch 4B completed on 2026-12-10. Batch 5A accepted PostgreSQL 17.12 Trixie linu
 
 The all-severity audit exited 1 with three high findings along one chain: prisma 7.10.1 → @prisma/config 7.10.1 → effect 3.20.0 (GHSA-7589-6fvf-x4pw). Review stopped. Archive and signature review of the proposed tree is incomplete. The amd64 image digest and both attestation subjects matched. The complete Debian advisory classification remains unverified. Both proposed schema-engine checksum requests returned HTTP 403. Rootless operational readiness and name availability remain unverified. No installation, engine execution, Podman repair or database implementation occurred. The 56-test baseline is historical.
 
-## Current Batch Status
+## Historical remediation and controlled rollback
 
 Batch 5B.1-R completed read-only. Prisma merged its Effect fix into v7, but the reviewed stable 7.10.1 CLI still pins the affected dependency chain. The owner rejected the PostgreSQL 17.12 Trixie amd64 candidate because its glibc and OpenSSL packages predate Debian security fixes.
 
@@ -65,9 +65,17 @@ Batch 5B.1-RB restored the original server manifest and root lockfile from verif
 
 Offline npm listing, all three builds, type checking, lint and formatting passed. All 56 tests passed (17 shared, six client, 33 server). Fixtures closed and workers exited. The final official npm audit reported zero findings at every severity, and both lockfile hashes held. All 24 original reference checks passed. Rollback verification is complete. The failed database security gate remains in force.
 
+## Current Batch Status
+
+- 5C-A researched direct pg, SQL migrations and local cluster isolation. Both reviewed PostgreSQL 17.12 images, Bookworm and Trixie, remain blocked.
+- 5C-B resolved 14 added package paths in isolation and verified archive integrity and registry signatures while preserving existing artifacts. Retained evidence is in `/tmp/scamshield-5cb-Ul92vAZF`. Candidate server manifest SHA-256 is `0a6af39f0a6626803952465a986a0efc31190bd5b1cb15e283eb808a8aba6e8c`. Candidate lockfile SHA-256 is `49a78567cca77e38a2eb05ca449423065254cc4bc54eae2c40645c5723e187cd`.
+- 5C-C installed 367 packages offline in isolation. Strict compilation and ESM pool construction and cleanup passed with zero connections. The audit reported zero findings across 410 dependencies. Evidence is in `/tmp/scamshield-5cc-wj7rzcpu`. Its 45-entry checksum manifest hashes to `5d3af9e4969fb351484d52c9014bfb1c7be5a0128e5de880ac807d66a0540275`. Temporary evidence may expire.
+- 5C-D accepted runtime `pg@8.23.1` and development `@types/pg@8.23.1` for the architecture. Publisher build provenance remains unverified. Neither pin has been adopted in the live project.
+- 5C-E documents the decision in the ADR, README and this handoff. The 56 regression passes are historical. Database connectivity, SQL, transactions, cancellation, migrations and disaster recovery still require implementation and isolated verification.
+
 ## Next Approved Action
 
-Await owner approval. Proposed 5C-A is research on direct pg with reviewed SQL migrations, an isolated resolver workspace and a replacement PostgreSQL image. Dependency resolution, architecture changes, image selection and implementation require explicit permission.
+Await explicit approval for live dependency adoption. A refreshed audit, verified private rollback snapshots and regression checks would be required. Image review and selection, Podman preflight, provisioning, database integration and the authoritative recovery reconciliation design require separate approvals.
 
 ## Handoff Instructions
 
